@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bruna Boys</title>
+    <meta name="description" content="Curadoria ativa: qualidade importa mais que quantidade.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bruna Boys | Curadoria ativa">
+    <meta property="og:description" content="Qualidade importa mais que quantidade.">
+    <meta property="og:url" content="https://SEU_USUARIO.github.io/SEU_REPOSITORIO/">
+    <meta property="og:image" content="https://SEU_USUARIO.github.io/SEU_REPOSITORIO/capa.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #190f26;
+            --txt: #fbf4f7;
+            --mut: #cbbbd3;
+            --acc: #ffb3a7;
+            --line: rgba(255, 255, 255, .12)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            min-height: 100dvh;
+            background: var(--bg);
+            color: var(--txt);
+            font: 16px/1.6 Inter, sans-serif;
+            color-scheme: dark;
+            overflow-x: hidden
+        }
+
+        .mesh {
+            position: fixed;
+            inset: -20%;
+            z-index: -1;
+            filter: blur(60px);
+            animation: mv 18s ease-in-out infinite alternate;
+            background: radial-gradient(circle at 20% 30%, #8a2f6b 0, transparent 35%), radial-gradient(circle at 80% 20%, #3d3a9e 0, transparent 35%), radial-gradient(circle at 60% 80%, #b5505a 0, transparent 30%)
+        }
+
+        @keyframes mv {
+            to {
+                transform: translate(6%, 4%) rotate(8deg)
+            }
+        }
+
+        header,
+        main {
+            max-width: 640px;
+            margin: auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        header b,
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif
+        }
+
+        header span,
+        small {
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        small {
+            display: block;
+            text-align: right
+        }
+
+        h1 {
+            font-size: clamp(34px, 8vw, 54px);
+            line-height: 1.15;
+            margin: 32px 0 16px
+        }
+
+        p,
+        dt {
+            color: var(--mut)
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+            padding: 22px
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 28px
+        }
+
+        li {
+            padding: 12px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        button {
+            font: 600 16px Inter, sans-serif;
+            padding: 14px 24px;
+            border-radius: 99px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--txt);
+            cursor: pointer;
+            transition: .2s
+        }
+
+        button:hover {
+            transform: translateY(-2px)
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait
+        }
+
+        .main {
+            background: var(--acc);
+            color: #2a0f1e;
+            border: 0;
+            margin-top: 24px
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: 600
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px;
+            font: 16px Inter, sans-serif;
+            color: var(--txt);
+            background: rgba(0, 0, 0, .25);
+            border: 1px solid var(--line);
+            border-radius: 12px
+        }
+
+        :focus-visible {
+            outline: 0;
+            border-color: var(--acc);
+            box-shadow: 0 0 0 3px rgba(255, 179, 167, .35)
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .chips button,
+        .edit {
+            padding: 8px 16px
+        }
+
+        .chips button.on {
+            background: var(--acc);
+            color: #2a0f1e
+        }
+
+        .bar {
+            height: 4px;
+            background: var(--line);
+            border-radius: 4px;
+            margin-bottom: 12px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--acc);
+            border-radius: 4px;
+            transition: width .4s
+        }
+
+        .view {
+            display: none
+        }
+
+        .view.show {
+            display: block;
+            animation: in .45s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateX(24px)
+            }
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between
+        }
+
+        .nav button {
+            margin-top: 24px
+        }
+
+        h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px
+        }
+
+        dt {
+            font-size: 13px;
+            margin-top: 12px
+        }
+
+        dd {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        #erro {
+            color: var(--acc);
+            margin-top: 14px
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh"></div>
+    <header><b>Bruna Boys</b><span>Curadoria ativa</span></header>
+    <main>
+        <section id="home" class="view">
+            <h1>A Bruna é uma menina risonha, que ri e que sonha.</h1>
+            <p>Bonita, divertida e alguém cuja amizade vale muito. Aqui, qualidade importa mais que quantidade.</p>
+            <button class="main" id="start">Iniciar candidatura</button>
+            <ul class="glass">
+                <li>Maturidade emocional</li>
+                <li>Boa conversa</li>
+                <li>Respeito, sempre</li>
+                <li>Disposição para sair da rotina</li>
+            </ul>
+        </section>
+
+        <section id="wizard" class="view">
+            <div class="bar"><i id="prog"></i></div>
+            <form id="form" class="glass" novalidate>
+                <div id="steps"></div>
+                <div id="review" class="view">
+                    <h2>Confira antes de enviar</h2>
+                    <div id="resumo"></div>
+                    <label><input type="checkbox" id="ok" style="width:auto"> Autorizo o uso destes dados só nesta
+                        seleção.</label>
+                </div>
+                <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p id="erro" role="alert"></p>
+                <div class="nav">
+                    <button type="button" id="back">Voltar</button>
+                    <button class="main" id="next">Avançar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="done" class="view">
+            <h1>Ficha recebida.</h1>
+            <p>Sua candidatura chegou à curadoria. Agora é com a Bruna.</p>
+        </section>
+    </main>
+    <script>
+        const URL_API = 'https://script.google.com/macros/s/AKfycbx5HL5RCleHa9BQnTSG1FWy9fDVFN3lGjMZ43Q1B8W9xAgU0dZtVzOAdagnhzMmq6nNPg/exec';
+        const HOBBIES = ['Academia', 'Música', 'Filmes', 'Viagens', 'Cozinhar', 'Jogos', 'Leitura', 'Esportes'];
+        // [nome, rótulo, tipo, limite]
+        const STEPS = [
+            ['Quem é você', [['nome', 'Nome completo', 'text', 80], ['idade', 'Idade (18+)', 'number'], ['cidade', 'Cidade e bairro', 'text', 80], ['instagram', 'Seu @ no Instagram', 'text', 31], ['whatsapp', 'WhatsApp', 'tel', 15]]],
+            ['Seu estilo de vida', [['ocupacao', 'Situação atual', 'select'], ['hobbies', 'Hobbies (escolha quantos quiser)', 'chips'], ['role', 'Música e rolê favorito', 'text', 100], ['fds', 'Como é seu fim de semana?', 'area', 300]]],
+            ['Atenção no dia a dia', [['diaruim', 'Você teve um dia ruim e a Bruna chega contando que o dela foi pior. O que você faz nos primeiros 5 minutos, antes de tentar resolver?', 'area', 500], ['gentileza', 'Que atitude pequena você costuma ter com quem não pode retribuir nada?', 'area', 300]]],
+            ['Postura e limites', [['postura', 'Alguém dá em cima de você, de forma óbvia, onde você não está sozinho. Qual é sua resposta mais natural, sem plateia?', 'area', 500], ['lealdade', 'O que já é quebra de lealdade, mesmo sem nada físico?', 'area', 500]]],
+            ['Prova real', [['ritual', 'Sem usar a palavra "banho": qual é seu ritual para chegar cheiroso e inteiro num encontro?', 'area', 300], ['date', 'Um primeiro encontro simples, bem pensado e zero preguiçoso', 'area', 500], ['pitch', 'Por que você merece passar dessa fase?', 'area', 300]]]
+        ];
+        const $ = id => document.getElementById(id);
+        const store = {
+            get: k => { try { return localStorage.getItem(k) } catch { return null } },
+            set: (k, v) => { try { localStorage.setItem(k, v) } catch { } }
+        };
+        let data = {}, step = 0;
+        try { data = JSON.parse(store.get('bb_draft')) || {} } catch { }
+        const save = () => store.set('bb_draft', JSON.stringify(data));
+
+        $('steps').innerHTML = STEPS.map(([titulo, campos]) => `<div class="view"><h2>${titulo}</h2>${campos.map(([n, l, t, max]) => {
+            if (t === 'chips') return `<label>${l}</label><div class="chips">${HOBBIES.map(h => `<button type="button" data-h="${h}" aria-pressed="false">${h}</button>`).join('')}</div>`;
+            const attr = `name="${n}" id="${n}" maxlength="${max || ''}"`;
+            const el = t === 'area' ? `<textarea ${attr} rows="3"></textarea><small id="c-${n}">0/${max}</small>`
+                : t === 'select' ? `<select ${attr}><option value="">Escolha</option><option>Trabalho</option><option>Faculdade</option><option>Ambos</option><option>Outro</option></select>`
+                    : `<input ${attr} type="${t}" ${n === 'idade' ? 'min="18" max="99"' : ''}>`;
+            return `<label for="${n}">${l}</label>${el}`;
+        }).join('')}</div>`).join('');
+
+        const panels = [...$('steps').children, $('review')];
+        const count = f => { const c = $('c-' + f.name); if (c) c.textContent = f.value.length + '/' + f.maxLength };
+        const show = id => ['home', 'wizard', 'done'].forEach(v => $(v).classList.toggle('show', v === id));
+
+        function resumo() {
+            $('resumo').innerHTML = '';
+            STEPS.forEach(([titulo, campos], i) => {
+                const h = document.createElement('h3'), b = document.createElement('button'), dl = document.createElement('dl');
+                h.textContent = titulo;
+                b.type = 'button'; b.className = 'edit'; b.textContent = 'Editar';
+                b.onclick = () => { step = i; render() };
+                h.append(b);
+                campos.forEach(([n, l]) => {
+                    const dt = document.createElement('dt'), dd = document.createElement('dd');
+                    dt.textContent = l;
+                    dd.textContent = n === 'hobbies' ? (data.hobbies || []).join(', ') : $(n).value;
+                    dl.append(dt, dd);
+                });
+                $('resumo').append(h, dl);
+            });
+        }
+        function render() {
+            if (step === STEPS.length) resumo();
+            panels.forEach((p, i) => p.classList.toggle('show', i === step));
+            $('prog').style.width = (step + 1) / panels.length * 100 + '%';
+            $('next').textContent = step === STEPS.length ? 'Enviar candidatura' : step === STEPS.length - 1 ? 'Revisar' : 'Avançar';
+            $('erro').textContent = '';
+            scrollTo(0, 0);
+        }
+        for (const [k, v] of Object.entries(data)) if ($(k)) { $(k).value = v; count($(k)) }
+        document.querySelectorAll('[data-h]').forEach(b => {
+            const mark = () => { const on = (data.hobbies || []).includes(b.dataset.h); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) };
+            b.onclick = () => { const s = new Set(data.hobbies); s.has(b.dataset.h) ? s.delete(b.dataset.h) : s.add(b.dataset.h); data.hobbies = [...s]; mark(); save() };
+            mark();
+        });
+        $('form').oninput = e => {
+            const f = e.target;
+            if (!f.name || f.name === 'site') return;
+            if (f.name === 'whatsapp') f.value = f.value.replace(/\D/g, '').slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+            data[f.name] = f.value; count(f); save();
+        };
+        function validate() {
+            if (step === STEPS.length) return $('ok').checked ? '' : 'Marque a autorização para enviar.';
+            for (const [n, l, t] of STEPS[step][1]) {
+                const v = t === 'chips' ? (data.hobbies || []).join() : $(n).value.trim();
+                if (!v) return 'Preencha: ' + l;
+                if (n === 'idade' && !(Number.isInteger(+v) && v >= 18 && v <= 99)) return 'A seleção é só para maiores de 18 anos.';
+                if (n === 'instagram' && !/^@?[\w.]{1,30}$/.test(v)) return 'Confira o @ do Instagram.';
+                if (n === 'whatsapp' && v.replace(/\D/g, '').length < 10) return 'Informe o WhatsApp com DDD.';
+            }
+        }
+        $('start').onclick = () => { show('wizard'); render() };
+        $('back').onclick = () => { if (step) { step--; render() } else show('home') };
+        $('form').onsubmit = async e => {
+            e.preventDefault();
+            const err = validate();
+            if (err) return $('erro').textContent = err;
+            if (step < STEPS.length) { step++; return render() }
+            const btn = $('next'); btn.disabled = true; btn.textContent = 'Registrando perfil...';
+            try {
+                const r = await fetch(URL_API, { method: 'POST', body: JSON.stringify({ ...data, site: $('form').site.value }) });
+                const j = await r.json();
+                if (!j.ok) throw new Error(j.erro);
+                store.set('bruna_boys_applied', 'true'); store.set('bb_draft', '{}');
+                show('done');
+            } catch {
+                render(); btn.disabled = false;
+                $('erro').textContent = 'Não foi possível enviar. Suas respostas continuam aqui, tente de novo.';
+            }
+        };
+        show(store.get('bruna_boys_applied') ? 'done' : 'home');
+    </script>
+</body>
+
+</html>
